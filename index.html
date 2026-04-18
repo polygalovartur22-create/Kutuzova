@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анастасия Кутузова — Финансовый консультант</title>
+  <meta name="description" content="Лендинг финансового консультанта: кейсы, преимущества, статьи и контакты." />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --bg: #f7f7f4;
+      --paper: #ffffff;
+      --muted: #ecece8;
+      --line: #deded8;
+      --text: #111111;
+      --soft: #666666;
+      --blue: #123f9f;
+      --blue-dark: #0d327e;
+      --yellow: #f4cf53;
+      --yellow-soft: #f6d86d;
+      --card: #f1f1ee;
+      --black: #0b0b0b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container-main {
+      width: min(100%, 1120px);
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    .section-space {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+
+    .rounded-4xl {
+      border-radius: 2rem;
+    }
+
+    .soft-card {
+      background: var(--card);
+      border-radius: 18px;
+      border: 1px solid rgba(17, 17, 17, 0.04);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.7) inset;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color .25s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #184dbd 0%, #123f9f 100%);
+      color: white;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(18, 63, 159, 0.2);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .btn-blue:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(18, 63, 159, 0.28);
+      background: linear-gradient(180deg, #1c56d2 0%, #123f9f 100%);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      border-radius: 999px;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .btn-yellow:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.98);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border: 1px solid rgba(17,17,17,0.18);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      line-height: 1;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--text);
+      display: inline-block;
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hero-photo {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #ddd;
+      min-height: 360px;
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 25%, rgba(255,255,255,.15), transparent 30%), linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.16));
+      pointer-events: none;
+    }
+
+    .floating-review {
+      position: absolute;
+      left: -16px;
+      right: 16px;
+      bottom: -18px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(17,17,17,0.06);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+
+    .achievement-grid,
+    .article-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .adv-grid,
+    .cases-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .adv-card,
+    .case-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      min-height: 190px;
+      isolation: isolate;
+    }
+
+    .case-card {
+      min-height: 240px;
+    }
+
+    .adv-card img,
+    .case-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: transform .45s ease, filter .45s ease;
+    }
+
+    .adv-card::after,
+    .case-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.52) 100%);
+      z-index: 1;
+    }
+
+    .adv-card:hover img,
+    .case-card:hover img {
+      transform: scale(1.04);
+      filter: grayscale(70%);
+    }
+
+    .arrow-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(3px);
+    }
+
+    .title-display {
+      letter-spacing: -0.04em;
+    }
+
+    .big-word {
+      font-size: clamp(4rem, 14vw, 9.5rem);
+      line-height: .88;
+      letter-spacing: -0.08em;
+      font-weight: 500;
+    }
+
+    .contact-shell {
+      background: #ececea;
+      border-radius: 24px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(17,17,17,.04);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.04);
+    }
+
+    .footer-dark {
+      background: #070707;
+      color: #d7d7d7;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      .container-main {
+        padding-inline: 22px;
+      }
+
+      .section-space {
+        padding-top: 78px;
+        padding-bottom: 78px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.02fr 1.08fr;
+        gap: 34px;
+      }
+
+      .achievement-grid {
+        grid-template-columns: 1.45fr .7fr .72fr;
+      }
+
+      .adv-grid,
+      .article-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-photo {
+        min-height: 520px;
+      }
+
+      .floating-review {
+        left: -64px;
+        right: 44px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container-main pt-6 md:pt-8">
+    <div class="flex items-center justify-between gap-4">
+      <a href="#top" class="text-[12px] md:text-[14px] tracking-[-0.03em] font-medium">Анастасия Кутузова</a>
+
+      <nav class="hidden md:flex items-center gap-8 text-[12px] uppercase tracking-[0.12em] text-neutral-900">
+        <a class="nav-link" href="#about">обо мне</a>
+        <a class="nav-link" href="#cases">кейсы</a>
+        <a class="nav-link" href="#articles">статьи</a>
+      </nav>
+
+      <a href="#contacts" class="btn-blue px-4 py-2 text-[11px] md:text-[12px] font-semibold uppercase tracking-[0.12em]">консультация</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container-main pt-6 md:pt-5">
+      <div class="hero-grid">
+        <div class="pt-4 md:pt-10 reveal">
+          <h1 class="title-display max-w-[520px] text-[2.2rem] leading-[1.02] md:text-[3.6rem] font-semibold tracking-[-0.06em]">
+            Превращаю финансы из отсутствия в инструмент роста прибыли
+          </h1>
+          <p class="mt-5 max-w-[430px] text-[13px] md:text-[15px] leading-[1.45] text-neutral-700">
+            Помогаю предпринимателям и собственникам бизнеса видеть реальные цифры, управлять денежным потоком и принимать решения на основе системы, а не интуиции.
+          </p>
+
+          <div class="mt-8">
+            <a href="#contacts" class="btn-blue inline-flex items-center justify-center px-7 py-4 text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.08em]">Записаться на консультацию</a>
+          </div>
+
+          <div class="mt-10 flex items-start gap-3 max-w-[380px] text-[11px] leading-[1.35] text-neutral-700">
+            <div class="mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-300 bg-white">
+              <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4 stroke-current" stroke-width="1.7">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path>
+                <path d="M4 20a8 8 0 1 1 16 0"></path>
+              </svg>
+            </div>
+            <p>
+              <span class="font-semibold text-neutral-900">Анастасия Кутузова</span><br />
+              Финансовый консультант для малого и среднего бизнеса, внедряю учет, прозрачность и управленческие решения.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative reveal">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80" alt="Финансовый консультант" class="h-full w-full object-cover object-center" />
+          </div>
+
+          <div class="floating-review p-3 md:p-4">
+            <div class="flex items-start gap-3 md:gap-4">
+              <div class="h-14 w-14 md:h-16 md:w-16 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-amber-400 text-white flex items-center justify-center text-xs font-bold uppercase tracking-[0.15em]">
+                WB × MP
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2 text-[11px] md:text-[12px] text-neutral-500">
+                  <span>Разобрали бизнес за 1 консультацию</span>
+                  <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200">→</span>
+                </div>
+                <p class="mt-2 text-[11px] md:text-[13px] leading-[1.35] text-neutral-800">
+                  Маркетплейс и производство: нашли кассовые разрывы, собрали понятную систему учета и определили точки роста прибыли.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container-main section-space text-center">
+      <div class="reveal">
+        <div class="eyebrow">Обо мне</div>
+        <h2 class="mt-7 text-[2rem] md:text-[3rem] font-semibold tracking-[-0.06em]">Мой опыт и достижения</h2>
+        <p class="mx-auto mt-5 max-w-[760px] text-[15px] md:text-[18px] leading-[1.45] tracking-[-0.02em]">
+          Уже более я помогаю <span class="inline-flex rounded-full bg-[var(--yellow)] px-3 py-1 text-[0.95em]">16 лет</span>
+          предпринимателям перестать гадать, куда уходит прибыль, и начать управлять бизнесом осознанно — через систему, прозрачность и реальные цифры.
+        </p>
+      </div>
+
+      <div class="achievement-grid mt-10 text-left reveal">
+        <article class="soft-card p-5 md:p-6 min-h-[188px]">
+          <h3 class="text-[22px] md:text-[26px] font-semibold tracking-[-0.05em]">50+ успешных кейсов</h3>
+          <p class="mt-4 text-[12px] md:text-[13px] leading-[1.45] text-neutral-700 max-w-[95%]">
+            Внедряла управленческий учет, выстраивала финансовую модель, помогала находить точки роста, устранять кассовые разрывы и возвращать контроль собственнику.
+          </p>
+          <div class="mt-5">
+            <a href="#cases" class="btn-yellow inline-flex items-center gap-2 px-4 py-2 text-[12px] font-medium">Смотреть кейсы <span>→</span></a>
+          </div>
+        </article>
+
+        <article class="soft-card p-5 md:p-6 min-h-[188px]">
+          <h3 class="text-[22px] md:text-[26px] font-semibold tracking-[-0.05em]">10+ внедрённых систем учёта</h3>
+          <p class="mt-4 text-[12px] md:text-[13px] leading-[1.45] text-neutral-700">
+            Настройка отчетности, ДДС, P&amp;L и баланса. Когда бизнес растет — нужна система, а не таблицы «на глаз». 
+          </p>
+        </article>
+
+        <article class="soft-card p-5 md:p-6 min-h-[188px] flex flex-col justify-between">
+          <div>
+            <h3 class="text-[22px] md:text-[26px] font-semibold tracking-[-0.05em]">Автор статей по финансам бизнеса</h3>
+            <p class="mt-4 text-[12px] md:text-[13px] leading-[1.45] text-neutral-700">Пишу простым языком о цифрах, процессах и решениях для предпринимателей.</p>
+          </div>
+          <div class="mt-4">
+            <a href="#articles" class="inline-flex items-center gap-2 text-[12px] font-medium text-neutral-800">Читать статьи <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300">↗</span></a>
+          </div>
+        </article>
+
+        <article class="soft-card p-5 md:p-6 min-h-[188px]">
+          <h3 class="text-[20px] md:text-[24px] font-semibold tracking-[-0.05em]">Партнёр сервисов Финтабло, План-факт</h3>
+          <p class="mt-4 text-[12px] md:text-[13px] leading-[1.45] text-neutral-700">Работаю с инструментами, которые помогают собственнику видеть бизнес целиком и принимать точные решения.</p>
+        </article>
+
+        <article class="soft-card p-5 md:p-6 min-h-[188px]">
+          <h3 class="text-[20px] md:text-[24px] font-semibold tracking-[-0.05em]">Степень MBA «Управление и финансы»</h3>
+          <p class="mt-4 text-[12px] md:text-[13px] leading-[1.45] text-neutral-700">Системная база, которая помогает сочетать стратегию, цифры и практику бизнеса.</p>
+        </article>
+
+        <article class="soft-card p-5 md:p-6 min-h-[188px] flex flex-col justify-between md:col-span-1">
+          <div>
+            <h3 class="text-[20px] md:text-[24px] font-semibold tracking-[-0.05em]">Автор TG-канала</h3>
+            <p class="mt-4 text-[12px] md:text-[13px] leading-[1.45] text-neutral-700">Делюсь кейсами, наблюдениями и практическими инструментами для предпринимателей, которые хотят управлять прибылью осознанно.</p>
+          </div>
+          <div class="mt-4">
+            <button id="channelBtn" class="inline-flex items-center gap-2 text-[12px] font-medium text-neutral-800">Перейти в канал <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300">↗</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container-main section-space text-center">
+      <div class="reveal">
+        <h2 class="text-[2rem] md:text-[3rem] font-semibold tracking-[-0.06em]">Мои преимущества</h2>
+        <p class="mx-auto mt-4 max-w-[620px] text-[14px] md:text-[17px] leading-[1.5] text-neutral-700">
+          Не просто финансист. Партнёр, который заботится о вашем бизнесе как о своём.
+        </p>
+      </div>
+
+      <div class="adv-grid mt-10 text-left reveal">
+        <article class="adv-card">
+          <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=1200&q=80" alt="Стратегическое партнерство" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-5">
+            <div class="flex justify-end"><span class="arrow-badge">↗</span></div>
+            <div>
+              <h3 class="max-w-[220px] text-white text-[23px] leading-[1.02] font-medium tracking-[-0.05em]">Стратегическое партнёрство</h3>
+              <p class="mt-3 max-w-[250px] text-[11px] leading-[1.35] text-white/85">Вижу бизнес шире цифр: помогаю принимать решения, исходя из целей собственника и реальной картины компании.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="adv-card">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80" alt="Глубокое погружение" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-5">
+            <div class="flex justify-end"><span class="arrow-badge">↗</span></div>
+            <div>
+              <h3 class="max-w-[240px] text-white text-[23px] leading-[1.02] font-medium tracking-[-0.05em]">Глубокое погружение в бизнес</h3>
+              <p class="mt-3 max-w-[250px] text-[11px] leading-[1.35] text-white/85">Не работаю по шаблону — разбираюсь в процессах, структуре расходов и специфике ниши.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="adv-card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" alt="Осознаемый результат" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-5">
+            <div class="flex justify-end"><span class="arrow-badge">↗</span></div>
+            <div>
+              <h3 class="max-w-[250px] text-white text-[23px] leading-[1.02] font-medium tracking-[-0.05em]">Осознаемый результат и ясность</h3>
+              <p class="mt-3 max-w-[250px] text-[11px] leading-[1.35] text-white/85">После работы у собственника появляется понимание: где деньги, где риск и где потенциал роста.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="adv-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Проактивность" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-5">
+            <div class="flex justify-end"><span class="arrow-badge">↗</span></div>
+            <div>
+              <h3 class="max-w-[220px] text-white text-[23px] leading-[1.02] font-medium tracking-[-0.05em]">Проактивность и инициатива</h3>
+              <p class="mt-3 max-w-[250px] text-[11px] leading-[1.35] text-white/85">Не просто считаю показатели, а предлагаю решения и замечаю слабые места раньше, чем они станут проблемой.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="adv-card">
+          <img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1200&q=80" alt="Баланс контроля" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-5">
+            <div class="flex justify-end"><span class="arrow-badge">↗</span></div>
+            <div>
+              <h3 class="max-w-[250px] text-white text-[23px] leading-[1.02] font-medium tracking-[-0.05em]">Баланс контроля и свободы</h3>
+              <p class="mt-3 max-w-[250px] text-[11px] leading-[1.35] text-white/85">Система выстраивается так, чтобы собственник не тонул в операционке, но держал руку на пульсе.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="adv-card">
+          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80" alt="Коммуникация" />
+          <div class="relative z-10 flex h-full flex-col justify-between p-5">
+            <div class="flex justify-end"><span class="arrow-badge">↗</span></div>
+            <div>
+              <h3 class="max-w-[220px] text-white text-[23px] leading-[1.02] font-medium tracking-[-0.05em]">Коммуникация и надёжность</h3>
+              <p class="mt-3 max-w-[250px] text-[11px] leading-[1.35] text-white/85">Объясняю сложное простым языком и всегда остаюсь в контакте с клиентом на ключевых этапах работы.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="cases" class="container-main section-space text-center">
+      <div class="reveal">
+        <h2 class="text-[2rem] md:text-[3rem] font-semibold tracking-[-0.06em]">Кейсы</h2>
+        <p class="mx-auto mt-4 max-w-[760px] text-[14px] md:text-[17px] leading-[1.5] text-neutral-700">
+          От убытков до роста в 9 раз. От кассовых разрывов до полной прозрачности. Реальные кейсы из разных ниш: одежда, часы, еда, косметика, маркетплейсы.
+        </p>
+      </div>
+
+      <div class="cases-grid mt-10 text-left reveal">
+        <article class="case-card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" alt="Одежда" />
+          <div class="relative z-10 flex h-full flex-col justify-end p-6">
+            <h3 class="text-white text-[32px] md:text-[36px] leading-none tracking-[-0.05em] font-medium">Одежда</h3>
+            <p class="mt-3 max-w-[360px] text-[12px] md:text-[13px] leading-[1.4] text-white/88">От убыточной высокой оборачиваемости, хаоса и кассовых разрывов — к спокойствию и доходности.</p>
+            <div class="mt-5">
+              <button class="btn-blue inline-flex items-center gap-2 px-4 py-2 text-[12px] font-medium">Смотреть кейс <span class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/30">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80" alt="Часы" />
+          <div class="relative z-10 flex h-full flex-col justify-end p-6">
+            <h3 class="text-white text-[32px] md:text-[36px] leading-none tracking-[-0.05em] font-medium">Часы</h3>
+            <p class="mt-3 max-w-[360px] text-[12px] md:text-[13px] leading-[1.4] text-white/88">Прибыльный сегмент, высокая маржинальность, риски диверсификации и дорогой остаток на складе.</p>
+            <div class="mt-5">
+              <button class="btn-blue inline-flex items-center gap-2 px-4 py-2 text-[12px] font-medium">Смотреть кейс <span class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/30">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Еда" />
+          <div class="relative z-10 flex h-full flex-col justify-end p-6">
+            <h3 class="text-white text-[32px] md:text-[36px] leading-none tracking-[-0.05em] font-medium">Еда</h3>
+            <p class="mt-3 max-w-[360px] text-[12px] md:text-[13px] leading-[1.4] text-white/88">Производственная ниша. Короткие сроки годности, сезонность, высокая частота закупок и тонкая экономика SKU.</p>
+            <div class="mt-5">
+              <button class="btn-blue inline-flex items-center gap-2 px-4 py-2 text-[12px] font-medium">Смотреть кейс <span class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/30">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80" alt="Косметика" />
+          <div class="relative z-10 flex h-full flex-col justify-end p-6">
+            <h3 class="text-white text-[32px] md:text-[36px] leading-none tracking-[-0.05em] font-medium">Косметика</h3>
+            <p class="mt-3 max-w-[360px] text-[12px] md:text-[13px] leading-[1.4] text-white/88">Широкая матрица, высокая конкуренция, большое рекламное бюджетирование, зависимость от отзывов и рейтинга.</p>
+            <div class="mt-5">
+              <button class="btn-blue inline-flex items-center gap-2 px-4 py-2 text-[12px] font-medium">Смотреть кейс <span class="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/30">→</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="articles" class="container-main section-space text-center">
+      <div class="reveal">
+        <h2 class="text-[2rem] md:text-[3rem] font-semibold tracking-[-0.06em]">Мои статьи</h2>
+        <p class="mx-auto mt-4 max-w-[620px] text-[14px] md:text-[17px] leading-[1.5] text-neutral-700">
+          Простым языком о сложном: разборы, инструменты и лайфхаки для предпринимателей.
+        </p>
+      </div>
+
+      <div class="article-grid mt-10 text-left reveal">
+        <article class="soft-card p-5 min-h-[154px] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex rounded-full bg-[var(--yellow-soft)] px-3 py-1 text-[11px] font-medium">Читать ↗</span>
+            <h3 class="mt-8 text-[18px] leading-[1.15] tracking-[-0.04em] font-medium">Как рассчитать прибыль на WB: пошаговый гид для вашего бизнеса</h3>
+          </div>
+        </article>
+
+        <article class="soft-card p-5 min-h-[154px] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex rounded-full bg-[var(--yellow-soft)] px-3 py-1 text-[11px] font-medium">Читать ↗</span>
+            <h3 class="mt-8 text-[18px] leading-[1.15] tracking-[-0.04em] font-medium">Как рассчитать прибыль на Wildberries: пошаговый гид для успешного бизнеса</h3>
+          </div>
+        </article>
+
+        <article class="soft-card p-5 min-h-[154px] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex rounded-full bg-[var(--yellow-soft)] px-3 py-1 text-[11px] font-medium">Читать ↗</span>
+            <h3 class="mt-8 text-[18px] leading-[1.15] tracking-[-0.04em] font-medium">Как найти расходы на логистику Wildberries: практические шаги для бизнеса</h3>
+          </div>
+        </article>
+
+        <article class="soft-card p-5 min-h-[154px] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex rounded-full bg-[var(--yellow-soft)] px-3 py-1 text-[11px] font-medium">Читать ↗</span>
+            <h3 class="mt-8 text-[18px] leading-[1.15] tracking-[-0.04em] font-medium">Как понять, выгодно ли продавать на Wildberries и Ozon: пошаговый план</h3>
+          </div>
+        </article>
+
+        <article class="soft-card p-5 min-h-[154px] flex flex-col justify-between">
+          <div>
+            <span class="inline-flex rounded-full bg-[var(--yellow-soft)] px-3 py-1 text-[11px] font-medium">Читать ↗</span>
+            <h3 class="mt-8 text-[18px] leading-[1.15] tracking-[-0.04em] font-medium">Как не работать в минус на маркетплейсах: практические советы для продавцов</h3>
+          </div>
+        </article>
+
+        <article class="soft-card overflow-hidden min-h-[154px]">
+          <div class="relative h-full min-h-[154px]">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80" alt="Статья" class="h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-yellow-300/35 via-transparent to-transparent"></div>
+            <div class="absolute inset-0 p-5 flex items-start justify-between">
+              <span class="inline-flex rounded-full bg-[var(--yellow-soft)] px-3 py-1 text-[11px] font-medium">Читать ↗</span>
+              <div class="text-[60px] font-bold leading-none text-yellow-400/95">3</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacts" class="container-main section-space">
+      <div class="contact-shell px-4 py-10 md:px-8 md:py-14 reveal">
+        <div class="text-center">
+          <h2 class="text-[2rem] md:text-[3rem] font-semibold tracking-[-0.06em]">Контакты</h2>
+          <p class="mt-4 text-[14px] md:text-[17px] text-neutral-700">Свяжитесь со мной любым удобным способом</p>
+        </div>
+
+        <div class="contact-card mt-10 p-5 md:p-7">
+          <div class="grid gap-8 md:grid-cols-[1fr_1fr_auto] md:items-center">
+            <div>
+              <h3 class="text-[20px] font-medium tracking-[-0.04em]">Анастасия Кутузова</h3>
+              <ul class="mt-4 space-y-3 text-[13px] text-neutral-700">
+                <li class="flex items-center gap-3"><span class="text-yellow-500">✉</span><span>Только консультация и польза, без спама</span></li>
+                <li class="flex items-center gap-3"><span class="text-yellow-500">⌂</span><span>Веду проекты в разных нишах малого и среднего бизнеса</span></li>
+                <li class="flex items-center gap-3"><span class="text-yellow-500">◷</span><span>Ответ в течение дня</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-[20px] font-medium tracking-[-0.04em]">Контакты</h3>
+              <ul class="mt-4 space-y-3 text-[13px] text-neutral-700">
+                <li class="flex items-center gap-3"><span class="text-yellow-500">✉</span><a href="mailto:info@kutuzova-fin.ru" class="hover:underline">+7 (926) 550-01-51</a></li>
+                <li class="flex items-center gap-3"><span class="text-yellow-500">☏</span><span>@anastasia_kutuzova</span></li>
+                <li class="flex items-center gap-3"><span class="text-yellow-500">◎</span><span>@FinByKutuzova</span></li>
+              </ul>
+            </div>
+
+            <div class="md:justify-self-end">
+              <a href="https://t.me" target="_blank" rel="noreferrer" class="btn-yellow inline-flex items-center justify-center px-5 py-3 text-[12px] font-semibold">Написать в Telegram</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 md:mt-16 overflow-hidden">
+          <div class="big-word text-center md:text-left">KUTUZOVA</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-dark mt-4">
+    <div class="container-main py-8 md:py-10 text-center">
+      <div class="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white">◌</div>
+      <p class="mt-4 text-[11px] md:text-[12px] leading-[1.5] text-neutral-400">
+        This site was made to fit the aesthetic behind financial consulting and modern personal branding.
+      </p>
+      <div class="mt-5">
+        <a href="#top" class="inline-flex rounded-full border border-white/15 px-4 py-2 text-[11px] uppercase tracking-[0.14em] text-neutral-300 hover:bg-white/5">Back to top</a>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-5 text-[11px] text-neutral-500">
+        <span>Политика конфиденциальности</span>
+        <span>Дисклеймер</span>
+        <span>Сделано для демо</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('button').forEach((btn) => {
+      if (!btn.id) {
+        btn.addEventListener('click', () => {
+          const contacts = document.getElementById('contacts');
+          contacts?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    });
+
+    const channelBtn = document.getElementById('channelBtn');
+    if (channelBtn) {
+      channelBtn.addEventListener('click', () => {
+        window.open('https://t.me', '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
+</body>
+</html>
